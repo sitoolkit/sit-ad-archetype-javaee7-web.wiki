@@ -122,7 +122,8 @@ BluemixのダッシュボードでSQL Databaseの資格情報を参照し、プ�
 
 
 ```
-mvn cf:push -P cf,sqldb-bluemix
+mvn compile -P db-migrate,db2
+mvn cf:push -P db2,cf,sqldb-bluemix
 ```
 
 
