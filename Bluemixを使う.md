@@ -3,10 +3,9 @@ SIT ADのアーキタイプで作成したWebアプリケーションはBluemix�
 
 - 初回準備の手順
     - Bluemixのアカウント作成
-    - JDBC Driverのインストール
 - プロジェクトごとの手順
     - Bluemixのデプロイ情報設定
-    - SQL Databaseの接続情報取得
+    - MySQLの接続情報取得
     - プッシュ＆テスト
 
 
@@ -42,22 +41,6 @@ settings.xmlは&lt;user\_home&gt;/.m2ディレクトリ以下にあります。�
 
 
 
-### JDBC Driverのインストール
-
-以下のURLからDB2のJDBC Driverをダウンロードします。
-
-http://www-01.ibm.com/support/docview.wss?uid=swg21363866
-
-
-以下のMavenコマンドを、ダウンロードしたjarファイルがあるディレクトリで実行します。
-versionは上記でダウンロードしたものを指定してください。
-
-
-```
-mvn install:install-file -Dfile=db2jcc.jar -DgroupId=com.ibm.db2 -DartifactId=db2jcc -Dversion=<version> -Dpackaging=jar
-```
-
-
 ## プロジェクトごとの手順
 
 ### Bluemixの設定
@@ -86,29 +69,67 @@ cf.targetはAPIのエンドポイントURLで、使用しているBluemixの地�
 
 
 
-### SQL Databaseの接続情報取得
+### MySQLの接続情報取得
 
+プロジェクト直下のpom.xmlにmysqlプロファイルを追加します。
 
-以下のMavenコマンドを実行し、SQL DatabaseサービスがWebアプリケーションにバインドさせます。
+```xml
+  <profiles>
+
+    <profile>
+      <id>mysql</id>
+      <activation>
+      </activation>
+      <properties>
+        <db.client.groupId>mysql</db.client.groupId>
+        <db.client.artifactId>mysql-connector-java</db.client.artifactId>
+        <db.client.version>5.1.38</db.client.version>
+        <db.client.lib>${settings.localRepository}/mysql/mysql-connector-java/${db.client.version}</db.client.lib>
+        <db.jdbc.driver>com.mysql.jdbc.Driver</db.jdbc.driver>
+        <db.jdbc.dsclass>com.mysql.jdbc.jdbc2.optional.MysqlConnectionPoolDataSource</db.jdbc.dsclass>
+        <db.name>replace your value</db.name>
+        <db.host>replace your value</db.host>
+        <db.port>replace your value</db.port>
+        <db.jdbc.url>replace your value</db.jdbc.url>
+        <db.username>replace your value</db.username>
+        <db.password>replace your value</db.password>
+        <db.flyway.comment>--</db.flyway.comment>
+        <db.was-liberty.ds-properties>&lt;properties databaseName="${db.name}"
+          serverName="${db.host}" portNumber="${db.port}" user="${db.username}"
+          password="${db.password}"/&gt;</db.was-liberty.ds-properties>
+        <db.was-liberty.fileset>&lt;fileset dir="${db.client.lib}"
+          includes="mysql-connector-java-${db.client.version}.jar"/&gt;</db.was-liberty.fileset>
+        <cf.service.label>cleardb</cf.service.label>
+        <cf.service.plan>spark</cf.service.plan>
+      </properties>
+    </profile>
+
+  <profiles>
+```
+
+以下のMavenコマンドを実行し、MySQLサービスをWebアプリケーションにバインドさせます。
 
 
 ```
-mvn cf:push -P cf,sqldb-bluemix -Dmaven.main.skip=true
+mvn cf:push -P cf,mysql -Dmaven.main.skip=true -Dmaven.test.skip=true
 ```
 
-BluemixのダッシュボードでSQL Databaseの資格情報を参照し、プロジェクト直下のpom.xmlに設定します。
+BluemixのダッシュボードでMySQLの資格情報を参照し、プロジェクト直下のpom.xmlに設定します。
 
 
 ```xml
 
     <profile>
-      <id>db2</id>
+      <id>mysql</id>
       <properties>
-        <db.name>SAMPLE</db.name>
-        <db.host>localhost</db.host>
-        <db.port>50000</db.port>
-        <db.username>app</db.username>
-        <db.password>app</db.password>
+        :
+        <db.name>replace your value</db.name>
+        <db.host>replace your value</db.host>
+        <db.port>replace your value</db.port>
+        <db.jdbc.url>replace your value</db.jdbc.url>
+        <db.username>replace your value</db.username>
+        <db.password>replace your value</db.password>
+        :
       </properties>
     </profile>
 
@@ -122,8 +143,8 @@ BluemixのダッシュボードでSQL Databaseの資格情報を参照し、プ�
 
 
 ```
-mvn compile -P db-migrate,db2
-mvn cf:push -P db2,cf,sqldb-bluemix
+mvn compile -P db-migrate,mysql
+mvn cf:push -P cf,mysql
 ```
 
 
