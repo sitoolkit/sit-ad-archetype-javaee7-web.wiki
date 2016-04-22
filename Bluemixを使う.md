@@ -136,6 +136,17 @@ BluemixのダッシュボードでMySQLの資格情報を参照し、プロジ�
 ```
 
 
+### パッチ
+
+Bluemixでは、マルチバイト文字を含む名前のクラスはclassファイルが文字化けして正しく動作しません。
+javaee7-web-tipsアーキタイプでは性別コードを表す以下のクラスがこれに該当します。
+
+src/main/java/a/b/c/test1/tips/domain/code/性別Cd.java
+
+これをIDEのリファクタリング機能を使用してクラス名をGenderCdなどに変更します。
+リファクタリング機能は、Eclipseではクラスを選択してAlt + Shift + R、NetBeansではCtrl + Rで実行します。
+
+
 
 ### プッシュ＆テスト
 
