@@ -136,12 +136,33 @@ BluemixのダッシュボードでMySQLの資格情報を参照し、プロジ�
 ```
 
 
-### パッチ
+### パッチ-1 テーブル名のCase Sensitive対応
+
+Bluemix上のMySQLはOSテーブル名等のDBオブジェクト名がCase Sensitiveです。
+SIT-ADのアーキタイプではHibernate Toolsのテーブルフィルターがこの影響を受けます。
+以下のファイルを開き、table-filter.match-nameの値をUSER_ENTITYからuser_entityに修正します。
+
+<project_root>/tools/hibernate-tools/hibernate.reveng.xml
+
+
+```xml
+<hibernate-reverse-engineering>
+
+  <!--  USER_ENTITYをuser_entityに変更 -->
+  <table-filter match-name="user_entity" package="a.b.c.test1.tips.domain.user"></table-filter>
+
+</hibernate-reverse-engineering>
+
+```
+
+
+
+### パッチ-2 マルチバイト文字クラス対応
 
 Bluemixでは、マルチバイト文字を含む名前のクラスはclassファイルが文字化けして正しく動作しません。
-javaee7-web-tipsアーキタイプでは性別コードを表す以下のクラスがこれに該当します。
+javaee7-web-tipsアーキタイプでは性別コードを表す以下のクラスがこの影響を受けます。
 
-src/main/java/a/b/c/test1/tips/domain/code/性別Cd.java
+<project_root>/src/main/java/a/b/c/test1/tips/domain/code/性別Cd.java
 
 これをIDEのリファクタリング機能を使用してクラス名をGenderCdなどに変更します。
 リファクタリング機能は、Eclipseではクラスを選択してAlt + Shift + R、NetBeansではCtrl + Rで実行します。
