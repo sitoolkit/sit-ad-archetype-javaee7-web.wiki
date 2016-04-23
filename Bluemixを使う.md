@@ -81,7 +81,7 @@ cf.targetはAPIのエンドポイントURLで、使用しているBluemixの地�
 ```xml
   <profiles>
 
-    <!--ここから追加--> 
+    <!--ここから追加-->
     <profile>
       <id>mysql</id>
       <activation>
@@ -109,7 +109,7 @@ cf.targetはAPIのエンドポイントURLで、使用しているBluemixの地�
         <cf.service.plan>spark</cf.service.plan>
       </properties>
     </profile>
-    <!--ここまで追加--> 
+    <!--ここまで追加-->
 
   <profiles>
 ```
@@ -122,6 +122,7 @@ mvn cf:push -P cf,mysql -Dmaven.main.skip=true -Dmaven.test.skip=true
 ```
 
 BluemixのダッシュボードでMySQLの資格情報を参照し、pom.xmlに設定します。("replace your value"と書いている箇所です)
+<img src="img/Bluemixを使う/bluemix-dashboard.png" width="500px"/>
 
 
 ```xml
