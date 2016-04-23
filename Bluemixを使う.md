@@ -121,7 +121,8 @@ cf.targetはAPIのエンドポイントURLで、使用しているBluemixの地�
 mvn cf:push -P cf,mysql -Dmaven.main.skip=true -Dmaven.test.skip=true
 ```
 
-BluemixのダッシュボードでMySQLの資格情報を参照し、pom.xmlに設定します。("replace your value"と書いている箇所です)
+BluemixのダッシュボードでMySQLの資格情報を参照し、pom.xmlに設定します。("replace your value"と書いている箇所です)<br/>
+
 <img src="img/Bluemixを使う/bluemix-dashboard.png" width="500px"/>
 
 
