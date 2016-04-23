@@ -18,7 +18,7 @@ DBMS、APサーバーがセットアップ済みでWebアプリケーション�
 #### APサーバー
 
 * WebSphere Liberty
-* Wildfly (v0.12 Release予定)
+* Wildfly
 
 
 
