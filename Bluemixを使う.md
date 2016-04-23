@@ -96,9 +96,9 @@ cf.targetはAPIのエンドポイントURLで、使用しているBluemixの地�
         <db.name>replace your value</db.name>
         <db.host>replace your value</db.host>
         <db.port>replace your value</db.port>
-        <db.jdbc.url>replace your value</db.jdbc.url>
         <db.username>replace your value</db.username>
         <db.password>replace your value</db.password>
+        <db.jdbc.url>jdbc:mysql://${db.host}/${db.name}</db.jdbc.url>
         <db.flyway.comment>--</db.flyway.comment>
         <db.was-liberty.ds-properties>&lt;properties databaseName="${db.name}"
           serverName="${db.host}" portNumber="${db.port}" user="${db.username}"
@@ -133,7 +133,6 @@ BluemixのダッシュボードでMySQLの資格情報を参照し、pom.xmlに�
         <db.name>replace your value</db.name>
         <db.host>replace your value</db.host>
         <db.port>replace your value</db.port>
-        <db.jdbc.url>replace your value</db.jdbc.url>
         <db.username>replace your value</db.username>
         <db.password>replace your value</db.password>
         :
