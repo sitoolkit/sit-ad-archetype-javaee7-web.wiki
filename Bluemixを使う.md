@@ -60,7 +60,12 @@ settings.xmlは&lt;user\_home&gt;/.m2ディレクトリ以下にあります。�
 
 ```
 
-cf.appnameは全Bluemix環境で一意なものを設定します。
+cf.appnameは**全Bluemix環境で一意である**必要があります。後述のプッシュの際に以下のエラーメッセージで失敗した場合は重複しているので、適宜別の名前に変更してください。
+
+```
+[ERROR] Failed to execute goal org.cloudfoundry:cf-maven-plugin:1.1.2:push (default-cli) on project myproject: Error while creating application 'myproject'. Error message: '400 Bad Request'. Description: 'The host is taken: myproject' -> [Help 1]
+```
+
 cf.targetはAPIのエンドポイントURLで、使用しているBluemixの地域ごとの値を指定します。
 
 * 米国南部 https://api.ng.bluemix.net
