@@ -192,6 +192,15 @@ mvn cf:push -P cf,mysql
 mvn verify -P it -DbaseUrl=http://<your application name>.mybluemix.net
 ```
 
+※Bluemix上でのテストは以下のエラーで失敗します。
+
+```
+予期しないエラーが発生しました ロケーター(link=ログアウト)で指定される要素は画面上で見つかりませんでした。ロケーターが誤っているか、操作のタイミングが早い可能性があります。
+```
+
+このエラーは、Bluemix上でwas-libertyの認証・認可の設定が無効になっているために発生します。
+設定箇所は<project-root>/tools/was-liberty/server.xmlです。無効になっている原因は現在調査中です。
+
 
 
 ## 参考
