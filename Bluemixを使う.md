@@ -6,7 +6,7 @@ SIT ADのアーキタイプで作成したWebアプリケーションはBluemix�
 - プロジェクトごとの手順
     - Bluemixのデプロイ情報設定
     - MySQLの接続情報取得
-    - プッシュ＆テスト
+    - DBスキーマ最新化＆テスト
 
 
 ## 初回準備
@@ -76,52 +76,17 @@ cf.targetはAPIのエンドポイントURLで、使用しているBluemixの地�
 
 ### MySQLの接続情報取得
 
-プロジェクト直下のpom.xmlにmysqlプロファイルを追加します。
 
-```xml
-  <profiles>
-
-    <!--ここから追加-->
-    <profile>
-      <id>mysql</id>
-      <activation>
-      </activation>
-      <properties>
-        <db.client.groupId>mysql</db.client.groupId>
-        <db.client.artifactId>mysql-connector-java</db.client.artifactId>
-        <db.client.version>5.1.38</db.client.version>
-        <db.client.lib>${settings.localRepository}/mysql/mysql-connector-java/${db.client.version}</db.client.lib>
-        <db.jdbc.driver>com.mysql.jdbc.Driver</db.jdbc.driver>
-        <db.jdbc.dsclass>com.mysql.jdbc.jdbc2.optional.MysqlConnectionPoolDataSource</db.jdbc.dsclass>
-        <db.name>replace your value</db.name>
-        <db.host>replace your value</db.host>
-        <db.port>replace your value</db.port>
-        <db.username>replace your value</db.username>
-        <db.password>replace your value</db.password>
-        <db.jdbc.url>jdbc:mysql://${db.host}/${db.name}</db.jdbc.url>
-        <db.flyway.comment>--</db.flyway.comment>
-        <db.was-liberty.ds-properties>&lt;properties databaseName="${db.name}"
-          serverName="${db.host}" portNumber="${db.port}" user="${db.username}"
-          password="${db.password}"/&gt;</db.was-liberty.ds-properties>
-        <db.was-liberty.fileset>&lt;fileset dir="${db.client.lib}"
-          includes="mysql-connector-java-${db.client.version}.jar"/&gt;</db.was-liberty.fileset>
-        <cf.service.label>cleardb</cf.service.label>
-        <cf.service.plan>spark</cf.service.plan>
-      </properties>
-    </profile>
-    <!--ここまで追加-->
-
-  <profiles>
-```
-
-以下のMavenコマンドを実行し、MySQLサービスをWebアプリケーションにバインドさせます。
-
+以下のMavenコマンドを実行し、ローカルでDBスキーマとJavaソースを同期を行った後、Bluemix上のMySQLサービスをWebアプリケーションにバインドさせます。
 
 ```
-mvn cf:push -P cf,mysql -Dmaven.main.skip=true -Dmaven.test.skip=true
+mvn -P mysql,db-migrate
+mvn cf:push -P mysql,mysql-bluemix,cf
 ```
 
-BluemixのダッシュボードでMySQLの資格情報を参照し、pom.xmlに設定します。("replace your value"と書いている箇所です)<br/>
+Bluemixにログインし、ダッシュボード＞アプリケーションからMySQLの資格情報を参照し、pom.xmlに設定します。
+
+https://console.ng.bluemix.net/login
 
 <img src="img/Bluemixを使う/bluemix-dashboardSS.png" width="500px"/>
 
@@ -129,14 +94,13 @@ BluemixのダッシュボードでMySQLの資格情報を参照し、pom.xmlに�
 ```xml
 
     <profile>
-      <id>mysql</id>
+      <id>mysql-bluemix</id>
       <properties>
         :
-        <db.name>replace your value</db.name>
-        <db.host>replace your value</db.host>
-        <db.port>replace your value</db.port>
-        <db.username>replace your value</db.username>
-        <db.password>replace your value</db.password>
+        <db.name>dbname</db.name>
+        <db.host>host</db.host>
+        <db.username>username</db.username>
+        <db.password>password</db.password>
         :
       </properties>
     </profile>
@@ -144,54 +108,20 @@ BluemixのダッシュボードでMySQLの資格情報を参照し、pom.xmlに�
 ```
 
 
-### パッチ-1 テーブル名のCase Sensitive対応
-
-Bluemix上のMySQLはOSテーブル名等のDBオブジェクト名がCase Sensitiveです。
-SIT-ADのアーキタイプではHibernate Toolsのテーブルフィルターがこの影響を受けます。
-以下のファイルを開き、table-filter.match-nameの値をUSER_ENTITYからuser_entityに修正します。
-
-<project_root>/tools/hibernate-tools/hibernate.reveng.xml
-
-
-```xml
-<hibernate-reverse-engineering>
-
-  <!--  USER_ENTITYをuser_entityに変更 -->
-  <table-filter match-name="user_entity" package="a.b.c.test1.tips.domain.user"></table-filter>
-
-</hibernate-reverse-engineering>
-
-```
-
-
-
-### パッチ-2 マルチバイト文字クラス対応
-
-Bluemixでは、マルチバイト文字を含む名前のクラスはclassファイルが文字化けして正しく動作しません。
-javaee7-web-tipsアーキタイプでは性別コードを表す以下のクラスがこの影響を受けます。
-
-<project_root>/src/main/java/a/b/c/test1/tips/domain/code/性別Cd.java
-
-これをIDEのリファクタリング機能を使用してクラス名をGenderCdなどに変更します。
-リファクタリング機能は、Eclipseではクラスを選択してAlt + Shift + R、NetBeansではCtrl + Rで実行します。
-
-
 
 ### プッシュ＆テスト
 
-以下のMavenコマンドを実行し、WebアプリケーションをBluemixにプッシュします。
-
+以下のMavenコマンドを実行し、Bluemix上のMySQLのDBスキーマを最新化します。
 
 ```
-mvn compile -P db-migrate,mysql
-mvn cf:push -P cf,mysql
+mvn flyway:migrate -P mysql,mysql-bluemix
 ```
 
 
-プッシュが成功したら以下のMavenコマンドを実行し、Bluemix上のWebアプリケーションをテストします。
+DBスキーマの最新化が成功したら以下のMavenコマンドを実行し、Bluemix上のWebアプリケーションをテストします。
 
 ```
-mvn verify -P it -DbaseUrl=http://<your application name>.mybluemix.net
+mvn -P it -DbaseUrl=http://<your application name>.mybluemix.net
 ```
 
 ※Bluemix上でのテストは以下のエラーで失敗します。
