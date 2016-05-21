@@ -20,8 +20,8 @@ SIT-ADのアーキタイプにはDB、APサーバー等の各種開発ツール�
 |------------------|--------------------------------------------|---------------------|
 | setup            | mvn verify -P mysql,db-migration,was-liberty,it  | 00_build-all        |
 | DB migration     | mvn -P db-migrate                                | 01_db-migrate       |
-| start DB         | mvn -Dmysql:run                                  | 10_mysql-run        |
-| stop DB          | mvn -Dmysql:stop                                 | 11_mysql-stop       |
+| start DB         | mvn -Dmysql=run                                  | 10_mysql-run        |
+| stop DB          | mvn -Dmysql=stop                                 | 11_mysql-stop       |
 | start AP Server  | mvn -P was-liberty                         | 20_was-liberty-run  |
 | stop AP Server   | mvn -P was-liberty was-liberty:stop-server | 21_was-liberty-stop |
 | integration test | mvn verify -P it                           | 30_it               |
