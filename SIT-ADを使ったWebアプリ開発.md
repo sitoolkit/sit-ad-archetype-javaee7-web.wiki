@@ -16,12 +16,12 @@ SIT-ADのアーキタイプにはDB、APサーバー等の各種開発ツール�
 主要な操作を以下に挙げます。
 
 
-|       操作       |                   Maven                    |     Eclipse (*1)    |
+|       操作       |                   Maven                     |     Eclipse (*1)    |
 |------------------|--------------------------------------------|---------------------|
-| setup            | mvn verify -P db-migration,was-liberty,it  | 00_build-all        |
-| DB migration     | mvn -P db-migrate                          | 01_db-migrate       |
-| start DB         | mvn derby:run                              | 10_derby-run        |
-| stop DB          | mvn derby:stop                             | 11_derby-stop       |
+| setup            | mvn verify -P mysql,db-migration,was-liberty,it  | 00_build-all        |
+| DB migration     | mvn -P db-migrate                                | 01_db-migrate       |
+| start DB         | mvn -Dmysql:run                                  | 10_mysql-run        |
+| stop DB          | mvn -Dmysql:stop                                 | 11_mysql-stop       |
 | start AP Server  | mvn -P was-liberty                         | 20_was-liberty-run  |
 | stop AP Server   | mvn -P was-liberty was-liberty:stop-server | 21_was-liberty-stop |
 | integration test | mvn verify -P it                           | 30_it               |
