@@ -84,3 +84,25 @@ node {
 ## ジョブの実行
 
 ジョブを作成したら実行します。
+
+ジョブが終了すると、siteレポート、テストエビデンスがJenkinsのワークスペース以下に出力されます。
+
+```
+JENKINS_WORKSPACE/myproject-pipeline
+  - target
+    - site/project-reports.html
+    - evidence_yyyyMMddhhmmss
+      IntegrationTest.xlsx_001.html
+```
+
+Jenkinsのワークスペースの場所を確認するには、例えばジョブのビルド履歴のコンソール出力の開始直後に以下の様に出力されています。
+
+```
+[Pipeline] node
+Running on master in JENKINS_WORKSPACE/myproject-pipeline    <- Jenkinsのワークスペースが出力されています。
+[Pipeline] {
+[Pipeline] tool
+[Pipeline] stage (Checkout)
+```
+
+
