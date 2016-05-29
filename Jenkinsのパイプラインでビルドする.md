@@ -56,7 +56,7 @@ node {
 
 
    stage 'Commit'
-   bat "${mvnHome}/bin/mvn.cmd clean site -P mysql,db-migrate -Dmpir.skip=true"　// *2, *3
+   bat "${mvnHome}/bin/mvn.cmd clean site -P mysql,db-migrate -Dmpir.skip=true" // *2, *3
 
     
    stage 'Acceptance'
