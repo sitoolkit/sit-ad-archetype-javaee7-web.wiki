@@ -31,7 +31,7 @@ Gitリポジトリを作成し、SIT-ADで作成したプロジェクトの資�
 
 「**Jenkinsの管理**」＞「**Global Tool Configuration**」＞「**Maven**」でインストール済みMavenの名前とパスを設定します。名前は任意ですが、後でパイプラインスクリプト内で使用します。
 
-<img src="img/Jenkinsのパイプラインでビルドする/installed-maven.png" width="700px"/><br/>
+<img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-ad-archetype-javaee7-web/img/Jenkinsのパイプラインでビルドする/installed-maven.png" width="700px"/><br/>
 
 
 
@@ -39,11 +39,11 @@ Gitリポジトリを作成し、SIT-ADで作成したプロジェクトの資�
 
 「**新規ジョブ作成**」で「**Pipeline**」を選択します。
 
-<img src="img/Jenkinsのパイプラインでビルドする/select-pipeline-job.png" width="700px"/>
+<img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-ad-archetype-javaee7-web/img/Jenkinsのパイプラインでビルドする/select-pipeline-job.png" width="700px"/>
 
 「**Pipeline**」＞「**Script**」に以下のスクリプトを入力します。Deployステージの変数appNameは、Bluemixデプロイ時に設定したpom.xmlのcf.appnameプロパティの値です。
 
-<img src="img/Jenkinsのパイプラインでビルドする/pipeline-script.png" width="700px"/>
+<img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-ad-archetype-javaee7-web/img/Jenkinsのパイプラインでビルドする/pipeline-script.png" width="700px"/>
 
 
 ```groovy
