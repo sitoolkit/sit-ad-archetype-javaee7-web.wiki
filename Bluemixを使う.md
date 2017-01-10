@@ -88,7 +88,7 @@ Bluemixにログインし、ダッシュボード＞アプリケーションか�
 
 https://console.ng.bluemix.net/login
 
-<img src="img/Bluemixを使う/bluemix-dashboardSS.png" width="500px"/>
+<img src="https://raw.githubusercontent.com/wiki/sitoolkit/sit-ad-archetype-javaee7-web/img/Bluemixを使う/bluemix-dashboardSS.png" width="500px"/>
 
 
 ```xml
